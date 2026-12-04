@@ -1,20 +1,25 @@
 Package: libipldr
-Title: R Bindings to the 'Rust' 'IPLD' Library
+Title: R Bindings to 'Rust' 'IPLD' Libraries
 Version: 0.1.1.9000
 Authors@R: c(
     person(given = "Johannes B.",
            family = "Gruber",
            email = "JohannesB.Gruber@gmail.com",
-           role = c("aut", "cre"),
+           role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0001-9177-1772")),
     person(given = "Ilya",
            family = "Siamionau",
-           role = "ctb",
-           comment = "Author of the original python-libipld Rust implementation"))
+           role = c("ctb", "cph"),
+           comment = "Author of the original python-libipld Rust implementation"),
+    person(given = "Authors of the dependency Rust crates",
+           role = "cph",
+           comment = "see inst/AUTHORS file"))
 Description: Provides R bindings to decode DAG-CBOR (Directed Acyclic Graph
     Concise Binary Object Representation) encoded data, CIDs (Content Identifiers),
     and CAR (Content Addressable aRchive) files using the 'Rust' 'IPLD'
-    (InterPlanetary Linked Data) library <https://github.com/ipld/libipld>.
+    (InterPlanetary Linked Data) crates 'ipld-core'
+    <https://github.com/ipld/rust-ipld-core> and 'serde_ipld_dagcbor'
+    <https://github.com/ipld/serde_ipld_dagcbor>.
     This is especially useful for working with data from 'IPFS'
     (InterPlanetary File System) and 'AtProto' (Bluesky) applications.
 License: MIT + file LICENSE

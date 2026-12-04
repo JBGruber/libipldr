@@ -10,7 +10,6 @@ Authors of vendored cargo crates
  - extendr-ffi 0.8.2: andy-thomason, Thomas Down, Mossa Merhi Reimert, Josiah Parry, Claus O. Wilke, Hiroaki Yutani, Ilia A. Kosenkov, Michael Milton
  - extendr-macros 0.8.2: andy-thomason, Thomas Down, Mossa Merhi Reimert, Josiah Parry, Claus O. Wilke, Hiroaki Yutani, Ilia A. Kosenkov, Michael Milton
  - ipld-core 0.4.3: Volker Mische
- - libipldr 0.1.0: Johannes B. Gruber
  - multibase 0.9.1: Friedel Ziegelmayer
  - multihash 0.19.5: dignifiedquire, David Craven, Volker Mische
  - once_cell 1.21.3: Aleksey Kladov
@@ -29,4 +28,4 @@ Authors of vendored cargo crates
  - unicode-ident 1.0.12: David Tolnay
  - unsigned-varint 0.8.0: Parity Technologies
 
-(This file was auto-generated from 'cargo metadata' on 2026-11-23)
+(This file was auto-generated from 'cargo metadata' on 2026-12-04)
