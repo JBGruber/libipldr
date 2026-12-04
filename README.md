@@ -1,6 +1,6 @@
 
 
-<!-- README.md is generated from README.qmd. Please edit that file -->
+<!-- README.md is generated from README.Rmd. Please edit that file -->
 
 # libipldr
 
@@ -9,7 +9,8 @@
 [![R-CMD-check](https://github.com/JBGruber/libipldr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/JBGruber/libipldr/actions/workflows/R-CMD-check.yaml)
 [![extendr](https://img.shields.io/badge/extendr-%5E0.8.1-276DC2)](https://extendr.rs/extendr/extendr_api/)
 [![CRAN_Download_Badge](https://cranlogs.r-pkg.org/badges/grand-total/libipldr)](https://cran.r-project.org/package=libipldr)
-[![CRAN_Download_Badge](https://cranlogs.r-pkg.org/badges/grand-total/libipldr)](https://cran.r-project.org/package=libipldr)
+[![CRAN
+status](https://www.r-pkg.org/badges/version/libipldr)](https://CRAN.R-project.org/package=libipldr)
 <!-- badges: end -->
 
 The goal of libipldr is to make it possible to translate DAG-CBOR
@@ -25,7 +26,7 @@ You can install from CRAN with:
 install.packages("libipldr")
 ```
 
-Or install the development version from [GitHub](https://github.com/) 
+Or install the development version from [GitHub](https://github.com/)
 with:
 
 ``` r
@@ -62,7 +63,24 @@ Decode DAG-CBOR:
 
 ``` r
 cbor_data <- as.raw(c(
-  0xa2, 0x61, 0x61, 0x65, 0x48, 0x65, 0x6c, 0x6c, 0x6f, 0x61, 0x62,  0x66, 0x57, 0x6f, 0x72, 0x6c, 0x64, 0x21
+  0xa2,
+  0x61,
+  0x61,
+  0x65,
+  0x48,
+  0x65,
+  0x6c,
+  0x6c,
+  0x6f,
+  0x61,
+  0x62,
+  0x66,
+  0x57,
+  0x6f,
+  0x72,
+  0x6c,
+  0x64,
+  0x21
 ))
 decode_dag_cbor(cbor_data)
 #> $a
@@ -79,7 +97,9 @@ Mainly I wanted to have this to decode the firehose stream from Bluesky:
 ``` r
 library(httr2)
 # open connection to firehose
-firehose <- request("wss://bsky.network/xrpc/com.atproto.sync.subscribeRepos") |>
+firehose <- request(
+  "wss://bsky.network/xrpc/com.atproto.sync.subscribeRepos"
+) |>
   req_perform_connection()
 
 # stream 5 Mb
@@ -107,18 +127,18 @@ events_df <- map(results, function(res) {
 }) |>
   bind_rows()
 events_df
-#> # A tibble: 983 × 4
+#> # A tibble: 1,000 × 4
 #>    action cid                                                        path  prev 
 #>    <chr>  <chr>                                                      <chr> <chr>
-#>  1 create bafyreif2jqr4mgs3ab4d7vh64stmt54q2b5p3ay6vglmmmh4fg6qtuah… app.… <NA> 
-#>  2 create bafyreiai3qhecipgihgmk3jyvbssso6z7czbxp5frozga2vaypgkhvnq… app.… <NA> 
-#>  3 create bafyreiconv43mllioqujwkqsdacjudcleaq7tmzf5x4m6rbkbr3p4w2b… app.… <NA> 
-#>  4 create bafyreibklcbwtxmxtwunjfzjnckeerpx2kau5lteyf66sev5pczthkpd… app.… <NA> 
-#>  5 create bafyreih2wlvbvqww6udd2oattdriydxprqzhed637qton6te2vrvs4d2… app.… <NA> 
-#>  6 create bafyreiczfxgz6qs3y4etx3p2petwlgfvwdsvlfw7dlk4v7otdqbiradd… app.… <NA> 
-#>  7 create bafyreigdqhozfzfzeuhn3y2545mugchoadrmw74c2twldoxyywh63wrl… app.… <NA> 
-#>  8 delete <NA>                                                       app.… bafy…
-#>  9 create bafyreic4h64ytwy6rwjplc6oljawp3zvfdenuh2macinb2kl7g3b6za3… app.… <NA> 
-#> 10 create bafyreigk257ywvssiir26ooqlco35suhnzmxwgpwbio23ejfxgfvhy6e… app.… <NA> 
-#> # ℹ 973 more rows
+#>  1 create bafyreiaqj6yznc4io4i4zxizfdklgd7urakvbexrepeopeuiybqmea37… app.… <NA> 
+#>  2 create bafyreigokr46kgovyvyext6gc2gtgvo35f7qanrxg2vg4ydylqzewvw5… app.… <NA> 
+#>  3 create bafyreibkbewi5znuszchikeyvlmrlzjpi2x3dyzvkwazkxbspsbfvynv… app.… <NA> 
+#>  4 delete <NA>                                                       app.… bafy…
+#>  5 create bafyreibicjzpjk3jtbuxhhst5iyjbxdviahiy3qzck7243akvk3n4gsk… app.… <NA> 
+#>  6 create bafyreih6f35k2rd75e2w3zyispypoaobr3lsjnpyaeetvkgn6syi32cb… app.… <NA> 
+#>  7 create bafyreieaggwdyljyv6b2rct4oe5ve5n275d76mk6ygvg2zo5kbpzkxtj… app.… <NA> 
+#>  8 create bafyreihmfjabuhwr46ifdnmdn6hy6edbshdgkhjdpa7kb7f5g2qrlrka… app.… <NA> 
+#>  9 create bafyreicz3oubtna6tdbt4aqin2hlq35rdkgqyfmtxlagbec5nkvmepkz… app.… <NA> 
+#> 10 create bafyreifq4gidsfxx5ayubokvmnh6lhdbbtv3rx7vyo4xea6lh7q64vjd… app.… <NA> 
+#> # ℹ 990 more rows
 ```

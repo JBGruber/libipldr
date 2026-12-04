@@ -1,28 +1,32 @@
-## Resubmission
+## Resubmission of an archived package
 
-This is a resubmission. I thank Benjamin Altmann for checking the original 
-submission and for his comments, which I address below:
+libipldr was archived on 2026-12-01 because it failed to install with recent
+'Rust' versions (rustc >= 1.100): the vendored `iroh-car` crate, which depended
+on the deprecated `libipld` crate, no longer compiled and triggered
+future-incompatibility warnings.
 
-* Software and API names are now quoted in Title and Description ('Rust', 'IPLD',
-  'IPFS', 'AtProto').
-* All acronyms are expanded on first use: DAG-CBOR (Directed Acyclic Graph
-  Concise Binary Object Representation), IPLD (InterPlanetary Linked Data),
-  IPFS (InterPlanetary File System).
-* Added upstream library reference URL to Description.
-* Replaced `\dontrun{}` with a runnable example in `decode_car()` that loads a
-  small sample CAR file from `inst/extdata/` via `system.file()`.
+I completely replaced the 'Rust' backend of this package, because the original
+'Rust' library was deprecated. The package now uses the maintained `ipld-core`
+and `serde_ipld_dagcbor` crates and decodes CAR files itself, so neither
+`libipld` nor `iroh-car` is used anymore. The package now builds without
+warnings with rustc/cargo 1.100.0. The R functions are unchanged.
 
 ## Test environments
 
-* Local: EndeavourOS (Arch Linux), R 4.6.0
-* GitHub Actions (via R-CMD-check):
-  - Windows (latest), R-release
+* Local: Arch Linux, R 4.6.2, rustc/cargo 1.100.0
+* GitHub Actions:
   - macOS (latest), R-release
-  - Ubuntu (latest), R-devel, R-release, R-oldrel
-* win-builder
+  - Windows (latest), R-release
+  - Windows 11 ARM, R-release
+  - Ubuntu (latest), R-devel, R-release, R-oldrel-1
+* win-builder: R-devel
 
 ## R CMD check results
 
 0 errors | 0 warnings | 1 note
 
-* This is a new submission.
+* checking CRAN incoming feasibility ... NOTE
+  New submission
+  Package was archived on CRAN
+
+  This is expected, as this is the resubmission of the archived package.

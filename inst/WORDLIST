@@ -10,7 +10,11 @@ InterPlanetary
 ORCID
 aRchive
 codec
+dagcbor
 extendr
 firehose
+ipld
 libipld
 resubmission
+serde
+vendored
