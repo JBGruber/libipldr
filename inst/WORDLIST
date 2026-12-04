@@ -16,5 +16,6 @@ firehose
 ipld
 libipld
 resubmission
+runnable
 serde
 vendored
